@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4A2545}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;overflow-x:hidden;color:var(--plum);font-family:'Gochi Hand','Comic Sans MS',cursive;background:linear-gradient(180deg,#FFD3E3 0%,#E6DBFF 55%,#CFF3E3 100%);background-attachment:fixed;user-select:none}
+body::after{content:"";position:fixed;left:-20%;right:-20%;bottom:-18vh;height:30vh;background:#BFEBD9;border-radius:50% 50% 0 0;z-index:0}
+svg{display:block;overflow:visible}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+/* cadeau */
+#gift{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFD3E3,#E6DBFF);transition:opacity .7s;cursor:pointer;border:0}
+#gift.gone{opacity:0;pointer-events:none}
+#gift svg{width:min(300px,75vw);animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-8px)}}
+#lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
+#gift.open svg{animation:none}
+#gift.open #lid{transform:translate(20px,-150px) rotate(25deg);opacity:0}
+.tap{font-size:2.6rem;margin-top:1rem;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-12px)}}
+
+/* progression */
+.prog{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:.5rem;font-size:1.7rem;z-index:5}
+.prog span{color:#fff;-webkit-text-stroke:1.5px var(--plum);transition:transform .3s}
+.prog span.on{color:#FF7FA8;animation:pop2 .5s}
+@keyframes pop2{50%{transform:scale(1.8)}}
+
+/* scène */
+.stage{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:80px 16px 120px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4rem 1rem;opacity:0;transition:opacity 1s .4s}
+.stage.show{opacity:1}
+.cr{width:clamp(110px,29vw,160px);background:none;border:0;cursor:pointer;animation:idle 3.4s ease-in-out infinite;border-radius:1rem}
+.cr:nth-child(2n){animation-delay:-1s;margin-top:2.5rem}.cr:nth-child(3n){animation-delay:-2s}
+.cr{position:relative}
+.cr:focus-visible{outline:3px solid var(--plum)}
+.bubble{display:block;position:absolute;left:50%;bottom:90%;transform:translate(-50%,10px) scale(.6);width:max-content;max-width:150px;background:#fff;border:3px solid var(--plum);border-radius:1.2rem;padding:.35rem .8rem;font-size:1.15rem;line-height:1.2;color:var(--plum);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.3,1.6,.5,1);z-index:6}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:#fff;border:solid var(--plum);border-width:0 3px 3px 0;transform:translate(-50%,-6px) rotate(45deg)}
+.cr.talk .bubble{opacity:1;transform:translate(-50%,0) scale(1)}
+.hint{flex-basis:100%;text-align:center;font-size:1.6rem;margin-bottom:1.6rem}
+.gt{font-size:clamp(2.6rem,11vw,4.5rem);line-height:1;margin-bottom:1rem}
+.gs{font-size:1.5rem;margin-top:.4rem;opacity:.8}
+#msg small{display:block;font-size:1.6rem;margin-top:.4rem}
+@keyframes idle{50%{transform:translateY(-8px) rotate(2deg)}}
+.cr.do svg{animation:hop .8s}
+@keyframes hop{30%{transform:translateY(-40px) scale(1.1,.9)}55%{transform:translateY(0) scale(.9,1.1)}75%{transform:translateY(-12px)}}
+.cloud.do svg{animation:shake .7s}
+@keyframes shake{20%,60%{transform:rotate(-10deg) scale(1.1)}40%,80%{transform:rotate(10deg) scale(1.1)}}
+.ghost.do svg{animation:fly 1.1s}
+@keyframes fly{40%{transform:translateY(-80px) scale(1.2);opacity:.5}100%{transform:none;opacity:1}}
+.rays,.petals,.ears{transform-box:fill-box;transform-origin:center}
+.sun.do .rays,.flower.do .petals{animation:spin 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bunny .ears{transform-origin:50% 100%}.bunny.do .ears{animation:wig .8s}
+@keyframes wig{25%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}}
+
+/* enveloppe */
+#env{position:relative;z-index:2;display:none;flex-direction:column;align-items:center;width:100%;margin-top:1rem}
+#env.show{display:flex;animation:in .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes in{from{transform:scale(0)}}
+#env button{background:none;border:0;cursor:pointer;width:190px;animation:idle 2s ease-in-out infinite}
+#note{transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity .4s;opacity:0}
+.opened #note{transform:translateY(-80px) scale(1.3);opacity:1}
+.opened .flap{transform:scaleY(-.6);transform-box:fill-box;transform-origin:top}
+.flap{transition:transform .5s}
+#msg{text-align:center;font-size:clamp(2.4rem,10vw,4rem);margin-top:-1rem;opacity:0;transform:scale(.6);transition:all .7s .5s cubic-bezier(.3,1.5,.5,1)}
+.opened #msg{opacity:1;transform:none}
+
+/* particules */
+.float{position:fixed;pointer-events:none;z-index:0;animation:rise linear infinite;opacity:.5}
+@keyframes rise{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-12vh) rotate(360deg)}}
+.pop{position:fixed;pointer-events:none;z-index:30;font-size:1.7rem;animation:pp 1.2s ease-out forwards}
+@keyframes pp{to{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.float{display:none}}
+</style>
+</head>
+<body>
+
+<button id="gift" aria-label="Ouvrir le cadeau"></button>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<main class="stage" id="stage"></main>
+
+<script>
+const MESSAGE = "Je t’aime ♥";                       // message final
+const SUB = "Merci d’être toi, ma petite merveille";  // petite phrase en dessous
+
+const S = 'stroke="#4A2545" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+const face = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse class="eye" cx="-11" rx="3.4" ry="4.8" fill="#4A2545"/><ellipse class="eye" cx="11" rx="3.4" ry="4.8" fill="#4A2545"/><ellipse cx="-19" cy="8" rx="5.5" ry="3.2" fill="#FF8FB1" opacity=".75"/><ellipse cx="19" cy="8" rx="5.5" ry="3.2" fill="#FF8FB1" opacity=".75"/><path d="M-4 5Q0 10 4 5" fill="none" stroke="#4A2545" stroke-width="2.6" stroke-linecap="round"/></g>`;
+const v = b => `<svg viewBox="0 0 120 120" role="img" aria-hidden="true">${b}</svg>`;
+
+const CREATURES = [
+ {n:'cat', say:["Miaou… je t’aime ♥","Tu me manques déjà ♡"], ch:['♥','♡'], svg:v(`<path d="M22 46L26 12L54 32Z" fill="#FFC9A0" ${S}/><path d="M98 46L94 12L66 32Z" fill="#FFC9A0" ${S}/><path d="M30 34L31 24L40 31Z" fill="#FF9DBB"/><path d="M90 34L89 24L80 31Z" fill="#FF9DBB"/><ellipse cx="60" cy="68" rx="42" ry="36" fill="#FFC9A0" ${S}/><path d="M18 66L4 62M18 74L4 76M102 66L116 62M102 74L116 76" ${S} stroke-width="2.5"/>${face(60,70)}`)},
+ {n:'bunny', say:["Gros câlin pour toi !","Tu es mon petit trésor ♡"], ch:['✿','♡'], svg:v(`<g class="ears"><ellipse cx="42" cy="28" rx="11" ry="26" fill="#fff" ${S}/><ellipse cx="42" cy="30" rx="5" ry="16" fill="#FFB8CF"/><ellipse cx="78" cy="28" rx="11" ry="26" fill="#fff" ${S}/><ellipse cx="78" cy="30" rx="5" ry="16" fill="#FFB8CF"/></g><circle cx="60" cy="74" r="38" fill="#fff" ${S}/>${face(60,76)}`)},
+ {n:'cloud', say:["Il pleut des câlins ♡","Tu illumines mes jours gris"], ch:['♡','☁'], svg:v(`<path d="M30 92H92C114 92 114 62 92 62C92 38 62 32 54 54C38 44 16 58 28 74C12 76 14 92 30 92Z" fill="#fff" ${S}/>${face(62,72)}`)},
+ {n:'sun', say:["Ton sourire me fait briller ✦","Tu es mon rayon de soleil"], ch:['✦','★'], svg:v(`<g class="rays">${[...Array(8)].map((_,i)=>`<line x1="60" y1="8" x2="60" y2="20" transform="rotate(${i*45} 60 60)" stroke="#FFB84D" stroke-width="6" stroke-linecap="round"/>`).join('')}</g><circle cx="60" cy="60" r="32" fill="#FFE066" ${S}/>${face(60,62,.95)}`)},
+ {n:'flower', say:["Tu fais fleurir ma vie ✿","Cette fleur est pour toi"], ch:['✿','❀'], svg:v(`<path d="M60 70V114" stroke="#5DBB8A" stroke-width="6" stroke-linecap="round"/><ellipse cx="78" cy="96" rx="14" ry="7" transform="rotate(-25 78 96)" fill="#8FDDB4" ${S} stroke-width="3"/><g class="petals">${[...Array(6)].map((_,i)=>`<circle cx="60" cy="22" r="14" transform="rotate(${i*60} 60 44)" fill="#FF9DBB" ${S} stroke-width="3"/>`).join('')}</g><circle cx="60" cy="44" r="19" fill="#FFE066" ${S}/>${face(60,45,.7)}`)},
+ {n:'ghost', say:["Bouh ! Je t’aime à la folie","Je te hanterai pour toujours ♥"], ch:['♥','✧'], svg:v(`<path d="M22 104V56C22 14 98 14 98 56V104L86 94L73 104L60 94L47 104L34 94Z" fill="#F6F1FF" ${S}/>${face(60,60)}`)}
+];
+
+const $ = s => document.querySelector(s);
+const cols = ['#FF7FA8','#B79BFF','#FFC93C','#5DBB8A','#FF9A62'];
+
+function burst(x, y, n = 12, chars = ['♥','✦','✿','★','♡']) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span'), a = Math.random() * 6.28, r = 60 + Math.random() * 130;
+    p.className = 'pop';
+    p.textContent = chars[(Math.random() * chars.length) | 0];
+    p.style.cssText = `left:${x}px;top:${y}px;color:${cols[(Math.random()*cols.length)|0]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-50}px;--r:${(Math.random()-.5)*100}deg`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1300);
+  }
+}
+
+// cadeau
+$('#gift').innerHTML = `<div class="gt">Pour toi ♥</div><svg viewBox="0 0 200 200"><rect x="40" y="92" width="120" height="92" rx="10" fill="#FF9DBB" ${S}/><rect x="92" y="92" width="16" height="92" fill="#FFE066" ${S} stroke-width="3"/>${face(66,140,1)}<g id="lid"><rect x="30" y="64" width="140" height="34" rx="10" fill="#FF7FA8" ${S}/><rect x="92" y="64" width="16" height="34" fill="#FFE066" ${S} stroke-width="3"/><ellipse cx="78" cy="50" rx="20" ry="12" transform="rotate(-25 78 50)" fill="#FFE066" ${S}/><ellipse cx="122" cy="50" rx="20" ry="12" transform="rotate(25 122 50)" fill="#FFE066" ${S}/><circle cx="100" cy="58" r="8" fill="#FFC93C" ${S}/></g></svg><div class="tap">👆</div><div class="gs">touche le cadeau</div>`;
+$('#gift').addEventListener('click', e => {
+  const g = $('#gift');
+  if (g.classList.contains('open')) return;
+  g.classList.add('open');
+  burst(innerWidth/2, innerHeight/2, 30);
+  setTimeout(() => { burst(innerWidth/2, innerHeight/2, 30); g.classList.add('gone'); $('#stage').classList.add('show'); }, 900);
+}, { once: false });
+
+// scène
+const stage = $('#stage'), prog = $('#prog');
+let found = 0;
+const hint = document.createElement('p');
+hint.className = 'hint'; hint.textContent = 'touche-les tous ♡';
+stage.appendChild(hint);
+prog.innerHTML = CREATURES.map(() => '<span>♡</span>').join('');
+CREATURES.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'cr ' + c.n; b.innerHTML = c.svg + '<span class="bubble"></span>'; let k = 0; b.setAttribute('aria-label', c.n);
+  b.addEventListener('click', () => {
+    b.classList.remove('do'); void b.offsetWidth; b.classList.add('do');
+    const r = b.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, 12, c.ch);
+    b.querySelector('.bubble').textContent = c.say[k++ % c.say.length];
+    b.classList.add('talk'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('talk'), 2600);
+    if (!b.dataset.d) {
+      b.dataset.d = 1; found++;
+      const h = prog.children[found - 1]; h.textContent = '♥'; h.classList.add('on');
+      const left = CREATURES.length - found;
+      hint.textContent = left > 1 ? `encore ${left} à trouver ♡` : left === 1 ? 'encore un seul ♡' : 'ouvre l’enveloppe ♡';
+      if (found === CREATURES.length) setTimeout(() => $('#env').classList.add('show'), 700);
+    }
+  });
+  stage.appendChild(b);
+});
+
+// enveloppe finale
+const env = document.createElement('div');
+env.id = 'env';
+env.innerHTML = `<button aria-label="Ouvrir l’enveloppe"><svg viewBox="0 0 160 120"><path id="note" d="M80 70C50 52 56 34 68 34C74 34 80 40 80 44C80 40 86 34 92 34C104 34 110 52 80 70Z" fill="#FF7FA8" ${S}/><rect x="8" y="30" width="144" height="86" rx="10" fill="#fff" ${S}/><path d="M8 40L80 90L152 40" fill="none" ${S}/><path class="flap" d="M8 30L80 80L152 30Z" fill="#FFD3E3" ${S}/></svg></button><div id="msg"></div>`;
+stage.appendChild(env);
+env.querySelector('button').addEventListener('click', e => {
+  if (env.classList.contains('opened')) return;
+  env.classList.add('opened');
+  $('#msg').innerHTML = `${MESSAGE}<small>${SUB}</small>`;
+  const r = e.currentTarget.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top, 30);
+  setTimeout(() => burst(innerWidth/2, innerHeight/3, 30), 300);
+});
+
+// toucher le fond = petits cœurs
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.cr,#gift,#env button')) burst(e.clientX, e.clientY, 6);
+});
+
+// particules de fond
+['♥','✦','✿','★','♡'].forEach((ch, k) => { for (let i = 0; i < 3; i++) {
+  const s = document.createElement('span');
+  s.className = 'float'; s.textContent = ch;
+  s.style.cssText = `left:${Math.random()*96}vw;font-size:${14+Math.random()*20}px;color:${cols[(k+i)%cols.length]};animation-duration:${14+Math.random()*16}s;animation-delay:-${Math.random()*25}s`;
+  document.body.appendChild(s);
+}});
+</script>
+</body>
+</html>
